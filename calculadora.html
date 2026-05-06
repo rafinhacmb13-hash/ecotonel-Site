@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101510" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="assets/brand/icon.svg" rel="icon" type="image/svg+xml">
+<link href="styles.css" rel="stylesheet">
+<title>Calculadora de micro entulho | EcoTonel</title>
+<meta content="EcoTonel - retirada de micro entulho em tonéis de 200L" name="description"/>
+<meta content="Calculadora de micro entulho | EcoTonel" property="og:title"/>
+<meta content="EcoTonel - retirada de micro entulho em tonéis de 200L" property="og:description"/>
+<meta content="assets/brand/marca-principal.png" property="og:image"/>
+</head>
+<body>
+<header class="topbar">
+<div class="container nav">
+<a aria-label="EcoTonel - Página inicial" class="brand" href="index.html">
+<img alt="EcoTonel - Remoção ágil, descarte consciente" class="brand-logo" src="assets/brand/logo-ecotonel.svg"/>
+</a>
+<button aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+<nav class="menu" id="siteMenu">
+<a href="index.html">Início</a>
+<a href="como-funciona.html">Como funciona</a>
+<a href="materiais.html">Materiais</a>
+<a href="calculadora.html">Calculadora</a>
+<a href="agenda.html">Agenda</a>
+<a href="areas.html">Áreas atendidas</a>
+<a href="faq.html">FAQ</a>
+<a class="btn btn-primary btn-sm" href="agenda.html">Reservar data</a>
+</nav>
+</div>
+</header>
+<main class="page-main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Estimativa rápida</span><h1>Calculadora de micro entulho</h1><p>Simule quantidade de tonéis, valor aproximado e economia versus caçamba.</p></div></section>
+<section class="section"><div class="container form-result-grid">
+<form class="panel form" id="calculatorForm">
+<div class="form-row"><label>Tipo de obra<select id="calcWorkType"><option value="pequena_reforma">Pequena reforma</option><option value="banheiro_cozinha">Banheiro ou cozinha</option><option value="obra_comercial">Loja ou obra comercial</option><option value="limpeza_final">Limpeza final</option></select></label><label>Volume estimado<select id="calcVolume"><option value="baixa">Baixo</option><option selected="" value="media">Médio</option><option value="alta">Alto</option></select></label></div>
+<div class="form-row"><label>Tipo principal de material<select id="calcWasteType"></select></label><label>Região<select id="calcRegion"><option value="urbana">Região urbana</option><option value="metropolitana">Região metropolitana</option><option value="rural">Área afastada/sob consulta</option></select></label></div>
+<div class="form-row"><label>Atendimento<select id="calcUrgency"><option value="programado">Programado</option><option value="emergencia">Emergência</option></select></label><label>Dias extras<input id="calcExtraDays" min="0" type="number" value="0"/></label></div>
+<label>Observações<textarea id="calcNotes" placeholder="Ex.: apartamento, 3º andar, elevador, piso e argamassa..." rows="4"></textarea></label>
+<button class="btn btn-primary btn-full" type="submit">Calcular estimativa</button>
+</form>
+<div class="panel result" id="calculatorResult"><h2>Resultado</h2><p class="muted">Preencha os dados e clique em calcular.</p></div>
+</div></section>
+</main>
+<footer class="footer">
+<div class="container footer-grid">
+<div>
+<img alt="EcoTonel" class="footer-logo" src="assets/brand/logo-ecotonel.svg"/>
+<p class="muted">Retirada de micro entulho em tonéis de 200L para pequenas obras, reformas e limpezas rápidas.</p>
+<div class="footer-actions">
+<a class="btn btn-primary btn-sm js-whatsapp-link" href="#">Chamar no WhatsApp</a>
+<a class="btn btn-ghost btn-sm" href="agenda.html">Reservar data</a>
+</div>
+</div>
+<div>
+<h3>Atendimento</h3>
+<p><strong>Cidade base:</strong> <span data-setting="city">Balneário Camboriú/SC</span></p>
+<p><strong>WhatsApp:</strong> <span data-setting="whatsappFormatted">(47) 9724-1551</span></p>
+<p><strong>E-mail:</strong> <span data-setting="email">contato@ecotonel.com.br</span></p>
+</div>
+<div>
+<h3>Links úteis</h3>
+<a href="materiais.html">Materiais aceitos</a>
+<a href="calculadora.html">Calcular estimativa</a>
+<a href="politica.html">Política de privacidade</a>
+<a href="termos.html">Termos de uso</a>
+</div>
+</div>
+<div class="container footer-bottom">
+<span>©<span id="year"></span>EcoTonel. Todos os direitos reservados.</span>
+<span>Remoção ágil, descarte consciente.</span>
+</div>
+</footer>
+<a aria-label="Chamar EcoTonel no WhatsApp" class="floating-whats js-whatsapp-link" href="#">WhatsApp</a>
+<script src="app-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

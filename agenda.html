@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101510" name="theme-color"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="assets/brand/icon.svg" rel="icon" type="image/svg+xml">
+<link href="styles.css" rel="stylesheet">
+<title>Agenda e reserva | EcoTonel</title>
+<meta content="EcoTonel - retirada de micro entulho em tonéis de 200L" name="description"/>
+<meta content="Agenda e reserva | EcoTonel" property="og:title"/>
+<meta content="EcoTonel - retirada de micro entulho em tonéis de 200L" property="og:description"/>
+<meta content="assets/brand/marca-principal.png" property="og:image"/>
+</head>
+<body>
+<header class="topbar">
+<div class="container nav">
+<a aria-label="EcoTonel - Página inicial" class="brand" href="index.html">
+<img alt="EcoTonel - Remoção ágil, descarte consciente" class="brand-logo" src="assets/brand/logo-ecotonel.svg"/>
+</a>
+<button aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+<nav class="menu" id="siteMenu">
+<a href="index.html">Início</a>
+<a href="como-funciona.html">Como funciona</a>
+<a href="materiais.html">Materiais</a>
+<a href="calculadora.html">Calculadora</a>
+<a href="agenda.html">Agenda</a>
+<a href="areas.html">Áreas atendidas</a>
+<a href="faq.html">FAQ</a>
+<a class="btn btn-primary btn-sm" href="agenda.html">Reservar data</a>
+</nav>
+</div>
+</header>
+<main class="page-main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Agenda online</span><h1>Reserve sua data</h1><p>Escolha uma data disponível e envie os dados para confirmação pelo WhatsApp.</p></div></section>
+<section class="section"><div class="container agenda-grid">
+<div class="panel calendar-panel">
+<div class="calendar-head"><button class="btn btn-ghost btn-sm" id="prevMonth">Anterior</button><h2 id="calendarTitle">Calendário</h2><button class="btn btn-ghost btn-sm" id="nextMonth">Próximo</button></div>
+<div class="calendar-legend"><span class="dot free"></span>Livre<span class="dot partial"></span>Parcial<span class="dot full"></span>Lotado</div>
+<div class="calendar-grid" id="calendarGrid"></div>
+<p class="muted small" id="calendarInfo">Carregando disponibilidade...</p>
+</div>
+<form class="panel form" id="reserveForm">
+<h2>Dados da reserva</h2>
+<input id="reservationDate" name="reservationDate" type="hidden"/>
+<div class="selected-date" id="selectedDateLabel">Selecione uma data no calendário</div>
+<div class="form-row"><label>Nome do cliente*<input id="customerName" name="customerName" autocomplete="name" required=""/></label><label>WhatsApp*<input id="customerWhatsapp" name="whatsapp" autocomplete="tel" placeholder="(47) 99999-9999" required=""/></label></div>
+<div class="form-row"><label>E-mail<input id="customerEmail" name="email" autocomplete="email" type="email"/></label><label>CEP<input id="customerCep" name="cep" autocomplete="postal-code"/></label></div>
+<div class="form-row"><label>Endereço*<input id="customerAddress" name="address" autocomplete="street-address" required=""/></label><label>Número*<input id="customerNumber" name="number" required=""/></label></div>
+<div class="form-row"><label>Complemento<input id="customerComplement" name="complement" placeholder="Apto, bloco, sala"/></label><label>Bairro*<input id="customerDistrict" name="district" required=""/></label></div>
+<div class="form-row"><label>Cidade<input id="customerCity" name="city" value="Balneário Camboriú/SC"/></label><label>Ponto de referência<input id="referencePoint" name="referencePoint"/></label></div>
+<div class="form-row"><label>Andar / acesso<select id="floorInfo" name="floorInfo"><option value="terreo">Térreo</option><option value="elevador">Prédio com elevador</option><option value="escada">Escada</option><option value="rua">Acesso direto pela rua</option></select></label><label>Tem elevador?<select id="hasElevator" name="hasElevator"><option value="nao_informado">Não informado</option><option value="sim">Sim</option><option value="nao">Não</option></select></label></div>
+<div class="form-row"><label>Quantidade de tonéis*<input id="barrelsQty" name="barrelsQty" max="20" min="1" required="" type="number" value="1"/></label><label>Tipo de atendimento<select id="serviceType" name="serviceType"><option value="programado">Programado</option><option value="emergencia">Emergência</option></select></label></div>
+<div class="form-row"><label>Dias extras<input id="extraDays" name="extraDays" min="0" type="number" value="0"/></label><label>Precisa de carrinho?<select id="cartNeeded" name="cartNeeded"><option value="nao">Não</option><option value="sim">Sim</option></select></label></div>
+<label>Tipo principal de material<select id="reserveWasteType" name="wasteType"></select></label>
+<label>Descrição do material<textarea id="materialDescription" name="materialDescription" placeholder="Ex.: piso, argamassa, restos de tijolo..." rows="3"></textarea></label>
+<label>Observações<textarea id="reserveNotes" name="notes" placeholder="Horário preferencial, regras do condomínio, acesso ao local..." rows="3"></textarea></label>
+<button class="btn btn-primary btn-full" type="submit">Enviar reserva para confirmação</button>
+<div class="form-alert" id="reserveAlert"></div>
+<p class="muted small">A reserva fica sujeita à confirmação pelo WhatsApp após validação de material, endereço e disponibilidade.</p>
+</form>
+</div></section>
+</main>
+<footer class="footer">
+<div class="container footer-grid">
+<div>
+<img alt="EcoTonel" class="footer-logo" src="assets/brand/logo-ecotonel.svg"/>
+<p class="muted">Retirada de micro entulho em tonéis de 200L para pequenas obras, reformas e limpezas rápidas.</p>
+<div class="footer-actions">
+<a class="btn btn-primary btn-sm js-whatsapp-link" href="#">Chamar no WhatsApp</a>
+<a class="btn btn-ghost btn-sm" href="agenda.html">Reservar data</a>
+</div>
+</div>
+<div>
+<h3>Atendimento</h3>
+<p><strong>Cidade base:</strong> <span data-setting="city">Balneário Camboriú/SC</span></p>
+<p><strong>WhatsApp:</strong> <span data-setting="whatsappFormatted">(47) 9724-1551</span></p>
+<p><strong>E-mail:</strong> <span data-setting="email">contato@ecotonel.com.br</span></p>
+</div>
+<div>
+<h3>Links úteis</h3>
+<a href="materiais.html">Materiais aceitos</a>
+<a href="calculadora.html">Calcular estimativa</a>
+<a href="politica.html">Política de privacidade</a>
+<a href="termos.html">Termos de uso</a>
+</div>
+</div>
+<div class="container footer-bottom">
+<span>©<span id="year"></span>EcoTonel. Todos os direitos reservados.</span>
+<span>Remoção ágil, descarte consciente.</span>
+</div>
+</footer>
+<a aria-label="Chamar EcoTonel no WhatsApp" class="floating-whats js-whatsapp-link" href="#">WhatsApp</a>
+<script src="app-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

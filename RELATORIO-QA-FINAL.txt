@@ -1,0 +1,16 @@
+RELATÓRIO QA FINAL - ECOTONEL
+
+Correções aplicadas:
+1. Painel admin: admin.js foi isolado em escopo próprio para impedir conflito global com script.js. O problema principal era conflito de nomes globais, especialmente setText, que podia impedir o JavaScript do painel de executar corretamente após carregar a página.
+2. Login admin: mantido fluxo com JSONP como prioridade para Google Apps Script, com fallback POST e mensagens visíveis no formulário.
+3. Logo: cabeçalho e rodapé passaram a usar SVG limpo da marca EcoTonel, evitando estouro de brilho, corte ou proporção incorreta no rodapé.
+4. Gap/espacamento: aplicado ajuste global no CSS para aproximar cabeçalho e início do conteúdo em todas as páginas, reduzir espaçamentos internos e manter leitura confortável.
+5. Links e caminhos: verificados HTML, CSS, JS, imagens e páginas internas. Nenhum link local quebrado foi encontrado após a revisão.
+6. Sintaxe: script.js, admin.js e apps-script/Code.gs passaram na checagem de sintaxe JavaScript.
+7. Segurança básica: o link Admin continua oculto no rodapé. O painel permanece acessível apenas por admin.html e protegido por senha via Apps Script.
+
+Arquivos revisados:
+index.html, como-funciona.html, materiais.html, calculadora.html, agenda.html, areas.html, faq.html, politica.html, termos.html, admin.html, styles.css, script.js, admin.js, app-config.js e apps-script/Code.gs.
+
+Observação importante:
+Após substituir o Code.gs no Google Apps Script, reimplante o Web App para que o Google publique a versão nova. Depois disso, suba todos os arquivos da pasta principal no GitHub Pages.

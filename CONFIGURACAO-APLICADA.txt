@@ -1,0 +1,27 @@
+EcoTonel - Pacote final corrigido
+
+Alterações aplicadas:
+1. Painel Admin corrigido:
+   - Login agora tem retorno visual imediato ao clicar em Entrar.
+   - Eventos do formulário são carregados antes da validação de sessão para evitar tela travada quando existe token antigo no navegador.
+   - Comunicação com Apps Script prioriza JSONP no login/status/dashboard para evitar bloqueios de CORS.
+   - Erros do painel aparecem no próprio formulário, sem ficar sem resposta.
+
+2. Rodapé corrigido:
+   - Logo do rodapé sem fundo forçado e sem brilho estourado.
+   - Tom da logo reduzido com brilho/saturação controlados para combinar com o fundo escuro.
+   - Botões do rodapé corrigidos para texto legível.
+   - Link Admin continua oculto no rodapé.
+
+3. Espaçamentos reduzidos:
+   - Cabeçalho mais próximo do início do conteúdo.
+   - Menos gap entre títulos, textos, cards, seções e formulários.
+   - Ajuste aplicado em todas as páginas.
+
+4. Integração mantida:
+   - URL do Apps Script configurada no app-config.js.
+   - Código Apps Script completo em apps-script/Code.gs.
+   - Páginas mantidas: index, como funciona, materiais, calculadora, agenda, áreas atendidas, FAQ, política, termos e admin.
+
+Importante:
+Depois de subir os arquivos no GitHub, cole também o conteúdo de apps-script/Code.gs no Google Apps Script e crie uma nova implantação do Web App. Se alterar o Apps Script e não reimplantar, o GitHub pode estar correto, mas o painel admin continuará usando a versão antiga do backend.

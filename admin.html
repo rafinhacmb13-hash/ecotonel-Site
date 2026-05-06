@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#101510" name="theme-color"/>
+<meta content="noindex,nofollow" name="robots"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="assets/brand/icon.svg" rel="icon" type="image/svg+xml">
+<link href="styles.css" rel="stylesheet">
+<title>Admin | EcoTonel</title>
+<meta content="EcoTonel - retirada de micro entulho em tonéis de 200L" name="description"/>
+<meta content="Admin | EcoTonel" property="og:title"/>
+<meta content="EcoTonel - retirada de micro entulho em tonéis de 200L" property="og:description"/>
+<meta content="assets/brand/marca-principal.png" property="og:image"/>
+</head>
+<body>
+<header class="topbar">
+<div class="container nav">
+<a aria-label="EcoTonel - Página inicial" class="brand" href="index.html">
+<img alt="EcoTonel - Remoção ágil, descarte consciente" class="brand-logo" src="assets/brand/logo-ecotonel.svg"/>
+</a>
+<button aria-expanded="false" aria-label="Abrir menu" class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+<nav class="menu" id="siteMenu">
+<a href="index.html">Início</a>
+<a href="como-funciona.html">Como funciona</a>
+<a href="materiais.html">Materiais</a>
+<a href="calculadora.html">Calculadora</a>
+<a href="agenda.html">Agenda</a>
+<a href="areas.html">Áreas atendidas</a>
+<a href="faq.html">FAQ</a>
+<a class="btn btn-primary btn-sm" href="agenda.html">Reservar data</a>
+</nav>
+</div>
+</header>
+<main class="page-main admin-page">
+<section class="page-hero"><div class="container"><span class="eyebrow">Painel interno</span><h1>Admin EcoTonel</h1><p>Gerencie configurações, pacotes, materiais e reservas.</p></div></section>
+<section class="section"><div class="container">
+<div class="panel login-panel" id="loginPanel"><h2>Acesso restrito</h2><p class="muted">Digite a senha administrativa.</p><form id="adminLoginForm"><label>Senha<input id="adminPassword" name="adminPassword" autocomplete="current-password" required="" type="password"/></label><button class="btn btn-primary btn-full" type="submit">Entrar</button><div class="form-alert" id="loginAlert"></div></form></div>
+<div class="admin-dashboard hidden" id="adminDashboard">
+<div class="admin-top"><h2>Configurações do site</h2><button class="btn btn-ghost btn-sm" id="logoutBtn">Sair</button></div>
+<div class="admin-tabs"><button class="active" data-tab="settings">Configurações</button><button data-tab="packages">Pacotes</button><button data-tab="waste">Materiais</button><button data-tab="reservations">Reservas</button><button data-tab="routes">Rotas e combustível</button></div>
+<section class="admin-tab active" id="tab-settings"><form class="panel form" id="settingsForm"><div class="form-row"><label>Nome da empresa<input id="setBusinessName"/></label><label>WhatsApp<input id="setWhatsapp"/></label></div><div class="form-row"><label>E-mail<input id="setEmail"/></label><label>Cidade base<input id="setCity"/></label></div><div class="form-row"><label>Capacidade diária<input id="setDailyCapacity" min="1" type="number"/></label><label>Antecedência mínima<input id="setMinAdvance" min="0" type="number"/></label></div><div class="form-row"><label>Antecedência máxima<input id="setMaxAdvance" min="1" type="number"/></label><label>Preço referência caçamba<input id="setDumpster" min="0" type="number"/></label></div><div class="form-row"><label>Taxa emergência<input id="setEmergencyFee" min="0" type="number"/></label><label>Diária extra<input id="setExtraDayFee" min="0" type="number"/></label></div><label>Áreas atendidas<textarea id="setServiceAreas" rows="3"></textarea></label><label>Nova senha administrativa<input id="setNewPassword" placeholder="Preencha somente se quiser alterar" type="password"/></label><button class="btn btn-primary" type="submit">Salvar configurações</button><div class="form-alert" id="settingsAlert"></div></form></section>
+<section class="admin-tab" id="tab-packages"><div class="panel"><div class="admin-top"><h3>Pacotes</h3><button class="btn btn-secondary btn-sm" id="addPackageBtn">Adicionar pacote</button></div><div id="packagesEditor"></div><button class="btn btn-primary" id="savePackagesBtn">Salvar pacotes</button><div class="form-alert" id="packagesAlert"></div></div></section>
+<section class="admin-tab" id="tab-waste"><div class="panel"><div class="admin-top"><h3>Tipos de materiais para calculadora</h3><button class="btn btn-secondary btn-sm" id="addWasteBtn">Adicionar material</button></div><div id="wasteEditor"></div><button class="btn btn-primary" id="saveWasteBtn">Salvar materiais</button><div class="form-alert" id="wasteAlert"></div></div></section>
+<section class="admin-tab" id="tab-reservations"><div class="panel"><div class="admin-top"><h3>Reservas recentes</h3><button class="btn btn-secondary btn-sm" id="refreshReservationsBtn">Atualizar</button></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Cliente</th><th>WhatsApp</th><th>Endereço</th><th>Qtd</th><th>Status</th><th>Ação</th></tr></thead><tbody id="reservationsTable"></tbody></table></div><div class="form-alert" id="reservationsAlert"></div></div></section>
+<section class="admin-tab" id="tab-routes">
+  <div class="panel route-admin-panel">
+    <div class="admin-top route-admin-header">
+      <div>
+        <h3>Rotas e combustível</h3>
+        <p class="muted">Calcule deslocamento, gasolina, custo operacional e taxa sugerida por bairro/localidade. As informações ficam salvas no Google Sheets via Apps Script.</p>
+      </div>
+      <div class="route-inline-actions">
+        <button class="btn btn-ghost btn-sm" id="refreshRoutesBtn" type="button">Atualizar</button>
+        <button class="btn btn-secondary btn-sm" id="exportRoutesBtn" type="button">Exportar CSV</button>
+      </div>
+    </div>
+    <div class="route-admin-grid">
+      <article class="route-card route-card-highlight">
+        <div class="section-title-row small">
+          <div>
+            <span class="eyebrow">Simulador rápido</span>
+            <h4>Calcule a viagem por bairro</h4>
+          </div>
+          <span class="pill" id="routeSelectedCityPill">Destino</span>
+        </div>
+        <div class="form-row">
+          <label>Cidade<select id="routeCitySelect"></select></label>
+          <label>Bairro / localidade<select id="routeNeighborhoodSelect"></select></label>
+        </div>
+        <div class="form-row">
+          <label>Tipo de viagem<select id="routeTripMode"><option value="round">Ida e volta</option><option value="oneway">Somente ida</option></select></label>
+          <label>Quantidade de viagens<input id="routeTripQty" min="1" step="1" type="number"></label>
+        </div>
+        <div class="route-result-grid">
+          <div><span>KM total</span><strong id="routeResultKm">0 km</strong></div>
+          <div><span>Gasolina</span><strong id="routeResultLiters">0 L</strong></div>
+          <div><span>Custo combustível</span><strong id="routeResultFuel">R$ 0,00</strong></div>
+          <div><span>Taxa sugerida</span><strong id="routeResultFee">R$ 0,00</strong></div>
+        </div>
+        <div class="route-actions">
+          <a class="btn btn-primary btn-sm" id="routeMapLink" href="#" rel="noopener" target="_blank">Abrir rota no mapa</a>
+          <button class="btn btn-ghost btn-sm" id="copyRouteSummaryBtn" type="button">Copiar resumo</button>
+        </div>
+        <p class="helper-text" id="routeFeedback">As distâncias são uma base operacional inicial e podem ser ajustadas na tabela.</p>
+      </article>
+      <aside class="route-card">
+        <div class="section-title-row small">
+          <div>
+            <span class="eyebrow">Parâmetros</span>
+            <h4>Configuração do cálculo</h4>
+          </div>
+        </div>
+        <form id="routeSettingsForm" class="route-settings-form">
+          <label>Ponto de partida<input id="routeOriginInput" type="text"></label>
+          <div class="form-row">
+            <label>Consumo médio km/L<input id="routeConsumptionInput" min="1" step="0.1" type="number"></label>
+            <label>Preço gasolina R$/L<input id="routeFuelPriceInput" min="0" step="0.01" type="number"></label>
+          </div>
+          <div class="form-row">
+            <label>Folga operacional %<input id="routeMarginInput" min="0" step="1" type="number"></label>
+            <label>Taxa mínima R$<input id="routeMinFeeInput" min="0" step="1" type="number"></label>
+          </div>
+          <button class="btn btn-primary btn-full" type="submit">Salvar parâmetros</button>
+          <div class="form-alert" id="routeSettingsAlert"></div>
+        </form>
+      </aside>
+    </div>
+    <div class="route-stats-grid" id="routeStatsGrid"></div>
+    <div class="route-panel-split">
+      <section class="route-card">
+        <div class="section-title-row small">
+          <div>
+            <span class="eyebrow">Mapa de atendimento</span>
+            <h4>Bairros cadastrados</h4>
+          </div>
+          <div class="route-toolbar">
+            <input id="routeSearchInput" class="search-input" placeholder="Buscar bairro ou cidade..." type="search">
+            <select id="routeSortSelect" class="small-select"><option value="city">Ordenar por cidade</option><option value="distanceAsc">Menor distância</option><option value="distanceDesc">Maior distância</option><option value="costDesc">Maior custo</option></select>
+          </div>
+        </div>
+        <div class="route-legend"><span><i class="dot zone-close"></i>Próximo</span><span><i class="dot zone-mid"></i>Médio</span><span><i class="dot zone-far"></i>Distante</span></div>
+        <div class="table-wrap route-table-wrap"><table><thead><tr><th>Cidade</th><th>Bairro</th><th>Zona</th><th>KM ida</th><th>KM total</th><th>Litros</th><th>Custo</th><th>Taxa</th><th>Observação</th><th>Ação</th></tr></thead><tbody id="routesFuelTable"></tbody></table></div>
+        <div class="route-save-row"><button class="btn btn-primary" id="saveRoutesBtn" type="button">Salvar alterações de rotas</button><div class="form-alert" id="routesAlert"></div></div>
+      </section>
+      <aside class="route-card">
+        <div class="section-title-row small"><div><span class="eyebrow">Base editável</span><h4>Adicionar bairro</h4></div></div>
+        <form id="addRouteForm" class="route-settings-form">
+          <label>Cidade<input id="routeNewCityInput" list="routeCityOptions" placeholder="Ex.: Itajaí" type="text"><datalist id="routeCityOptions"></datalist></label>
+          <label>Bairro / destino<input id="routeNewNameInput" placeholder="Ex.: Bairro novo" type="text"></label>
+          <label>KM somente ida<input id="routeNewDistanceInput" min="0" step="0.1" type="number"></label>
+          <label>Observação<input id="routeNewNoteInput" placeholder="Ex.: rota pela BR-101" type="text"></label>
+          <button class="btn btn-secondary btn-full" type="submit">Adicionar / atualizar</button>
+        </form>
+        <div class="route-insights" id="routeInsightsList"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+</div>
+</div></section>
+</main>
+<footer class="footer">
+<div class="container footer-grid">
+<div>
+<img alt="EcoTonel" class="footer-logo" src="assets/brand/logo-ecotonel.svg"/>
+<p class="muted">Retirada de micro entulho em tonéis de 200L para pequenas obras, reformas e limpezas rápidas.</p>
+<div class="footer-actions">
+<a class="btn btn-primary btn-sm js-whatsapp-link" href="#">Chamar no WhatsApp</a>
+<a class="btn btn-ghost btn-sm" href="agenda.html">Reservar data</a>
+</div>
+</div>
+<div>
+<h3>Atendimento</h3>
+<p><strong>Cidade base:</strong> <span data-setting="city">Balneário Camboriú/SC</span></p>
+<p><strong>WhatsApp:</strong> <span data-setting="whatsappFormatted">(47) 9724-1551</span></p>
+<p><strong>E-mail:</strong> <span data-setting="email">contato@ecotonel.com.br</span></p>
+</div>
+<div>
+<h3>Links úteis</h3>
+<a href="materiais.html">Materiais aceitos</a>
+<a href="calculadora.html">Calcular estimativa</a>
+<a href="politica.html">Política de privacidade</a>
+<a href="termos.html">Termos de uso</a>
+</div>
+</div>
+<div class="container footer-bottom">
+<span>©<span id="year"></span>EcoTonel. Todos os direitos reservados.</span>
+<span>Remoção ágil, descarte consciente.</span>
+</div>
+</footer>
+<a aria-label="Chamar EcoTonel no WhatsApp" class="floating-whats js-whatsapp-link" href="#">WhatsApp</a>
+<script src="app-config.js"></script>
+<script src="script.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
